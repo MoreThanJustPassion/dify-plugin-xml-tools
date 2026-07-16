@@ -1,0 +1,51 @@
+identity:
+  name: xpath_extract
+  author: MoreThanJustPassion
+  label:
+    en_US: XPath Extract
+    zh_Hans: XPath 提取
+description:
+  human:
+    en_US: Extract nodes, attributes or text from XML using an XPath expression.
+    zh_Hans: 用 XPath 表达式从 XML 中提取节点、属性或文本。
+  llm: Extracts specific values from an XML document using an XPath 1.0
+    expression. Use this instead of converting the whole document when you only
+    need a few fields, for example extracting all order line item quantities.
+    Returns a list of matched values.
+parameters:
+  - name: xml_content
+    type: string
+    required: true
+    label:
+      en_US: XML content
+      zh_Hans: XML 内容
+    human_description:
+      en_US: The raw XML string.
+      zh_Hans: XML 原文。
+    llm_description: The raw XML document to query.
+    form: llm
+  - name: xpath
+    type: string
+    required: true
+    label:
+      en_US: XPath expression
+      zh_Hans: XPath 表达式
+    human_description:
+      en_US: 'XPath 1.0 expression, e.g. //Item/Quantity/text()'
+      zh_Hans: XPath 1.0 表达式，如 //Item/Quantity/text()
+    llm_description: An XPath 1.0 expression selecting the nodes to extract.
+    form: llm
+  - name: strip_namespace
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Strip namespaces
+      zh_Hans: 剥离命名空间
+    human_description:
+      en_US: Remove namespaces first so XPath needs no prefixes.
+      zh_Hans: 先剥离命名空间，XPath 就不用写前缀了。
+    form: form
+extra:
+  python:
+    source: tools/xpath_extract.py

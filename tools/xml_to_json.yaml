@@ -1,0 +1,51 @@
+identity:
+  name: xml_to_json
+  author: MoreThanJustPassion
+  label:
+    en_US: XML to JSON
+    zh_Hans: XML 转 JSON
+description:
+  human:
+    en_US: Convert an XML document into a JSON object.
+    zh_Hans: 将 XML 报文转换为 JSON 对象，可选剥离命名空间。
+  llm: Converts an XML document string into a structured JSON object. Use this
+    when you receive raw XML (such as an ERP interface payload, a SOAP response
+    or an IDoc) and need structured data you can reason about. Attributes are
+    prefixed with '@' and text content is keyed as '#text'.
+parameters:
+  - name: xml_content
+    type: string
+    required: true
+    label:
+      en_US: XML content
+      zh_Hans: XML 内容
+    human_description:
+      en_US: The raw XML string to convert.
+      zh_Hans: 待转换的 XML 原文。
+    llm_description: The raw XML document string to be converted into JSON.
+    form: llm
+  - name: strip_namespace
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Strip namespaces
+      zh_Hans: 剥离命名空间
+    human_description:
+      en_US: Remove namespace prefixes from keys (recommended for SOAP/IDoc).
+      zh_Hans: 去掉 key 上的命名空间前缀，SOAP / IDoc 报文建议开启。
+    form: form
+  - name: attr_prefix
+    type: string
+    required: false
+    default: "@"
+    label:
+      en_US: Attribute prefix
+      zh_Hans: 属性前缀
+    human_description:
+      en_US: Prefix used for XML attributes in the JSON output.
+      zh_Hans: JSON 输出中 XML 属性的前缀。
+    form: form
+extra:
+  python:
+    source: tools/xml_to_json.py

@@ -1,0 +1,18 @@
+identity:
+  author: MoreThanJustPassion
+  name: xml_tools
+  label:
+    en_US: XML Tools
+    zh_Hans: XML 工具集
+  description:
+    en_US: Offline XML parsing, conversion, formatting and validation
+    zh_Hans: 离线 XML 解析、转换、格式化与校验
+  icon: icon.svg
+tools:
+  - tools/xml_to_json.yaml
+  - tools/xpath_extract.yaml
+  - tools/xml_format.yaml
+  - tools/xml_validate.yaml
+extra:
+  python:
+    source: provider/xml_tools.py

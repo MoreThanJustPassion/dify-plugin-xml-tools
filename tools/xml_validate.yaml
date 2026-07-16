@@ -1,0 +1,39 @@
+identity:
+  name: xml_validate
+  author: MoreThanJustPassion
+  label:
+    en_US: XML Validate (XSD)
+    zh_Hans: XML 校验（XSD）
+description:
+  human:
+    en_US: Validate an XML document against an XSD schema.
+    zh_Hans: 用 XSD schema 校验 XML 报文是否合规。
+  llm: Validates an XML document against an XSD schema and returns whether it is
+    valid plus a list of validation errors. Use this before submitting a
+    generated XML payload to a downstream system.
+parameters:
+  - name: xml_content
+    type: string
+    required: true
+    label:
+      en_US: XML content
+      zh_Hans: XML 内容
+    human_description:
+      en_US: The XML document to validate.
+      zh_Hans: 待校验的 XML 报文。
+    llm_description: The XML document to validate.
+    form: llm
+  - name: xsd_content
+    type: string
+    required: true
+    label:
+      en_US: XSD schema
+      zh_Hans: XSD schema
+    human_description:
+      en_US: The XSD schema source.
+      zh_Hans: XSD schema 原文。
+    llm_description: The XSD schema to validate against.
+    form: llm
+extra:
+  python:
+    source: tools/xml_validate.py

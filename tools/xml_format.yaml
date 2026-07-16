@@ -1,0 +1,59 @@
+identity:
+  name: xml_format
+  author: MoreThanJustPassion
+  label:
+    en_US: XML Format
+    zh_Hans: XML 格式化
+description:
+  human:
+    en_US: Pretty-print or minify an XML document, with optional syntax check.
+    zh_Hans: 格式化（美化）或压缩 XML 报文，顺带做格式校验。
+  llm: Formats an XML document. Mode 'pretty' indents it for readability,
+    mode 'minify' strips all insignificant whitespace. Also acts as a
+    well-formedness check - returns an error message if the XML is malformed.
+parameters:
+  - name: xml_content
+    type: string
+    required: true
+    label:
+      en_US: XML content
+      zh_Hans: XML 内容
+    human_description:
+      en_US: The raw XML string.
+      zh_Hans: XML 原文。
+    llm_description: The raw XML document to format.
+    form: llm
+  - name: mode
+    type: select
+    required: false
+    default: pretty
+    options:
+      - value: pretty
+        label:
+          en_US: Pretty print
+          zh_Hans: 美化
+      - value: minify
+        label:
+          en_US: Minify
+          zh_Hans: 压缩
+    label:
+      en_US: Mode
+      zh_Hans: 模式
+    human_description:
+      en_US: Pretty print or minify.
+      zh_Hans: 美化或压缩。
+    form: form
+  - name: recover
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Tolerate malformed XML
+      zh_Hans: 容错模式
+    human_description:
+      en_US: Try to recover from minor syntax errors instead of failing.
+      zh_Hans: 遇到轻微格式错误时尽力恢复而不是直接报错（老系统报文常用）。
+    form: form
+extra:
+  python:
+    source: tools/xml_format.py
