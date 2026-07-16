@@ -1,6 +1,6 @@
 version: 0.0.1
 type: plugin
-author: MoreThanJustPassion
+author: morethanjustpassion
 name: xml_tools
 label:
   en_US: XML Tools
@@ -15,6 +15,7 @@ resource:
   memory: 268435456
   permission: {}
 plugins:
+
   tools:
     - provider/xml_tools.yaml
 meta:

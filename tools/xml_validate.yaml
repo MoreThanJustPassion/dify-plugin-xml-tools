@@ -1,6 +1,6 @@
 identity:
   name: xml_validate
-  author: MoreThanJustPassion
+  author: morethanjustpassion
   label:
     en_US: XML Validate (XSD)
     zh_Hans: XML 校验（XSD）

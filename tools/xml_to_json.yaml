@@ -1,6 +1,6 @@
 identity:
   name: xml_to_json
-  author: MoreThanJustPassion
+  author: morethanjustpassion
   label:
     en_US: XML to JSON
     zh_Hans: XML 转 JSON

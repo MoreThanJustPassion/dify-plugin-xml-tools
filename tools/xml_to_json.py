@@ -27,7 +27,7 @@ class XmlToJsonTool(Tool):
                 cdata_key="#text",
             )
             if strip_ns:
-                data = strip_key_namespaces(data)
+                data = strip_key_namespaces(data, attr_prefix)
 
         except XmlToolError as e:
             yield self.create_text_message(str(e))

@@ -6,7 +6,7 @@ format or minify documents, and validate against an XSD schema.
 All processing happens inside the plugin runtime. The plugin makes **no network
 requests**, calls **no third-party APIs**, and requires **no credentials**.
 
-- **Source repository**: https://github.com/MoreThanJustPassion/dify-plugin-xml-tools
+- **Source repository**: https://github.com/morethanjustpassion/dify-plugin-xml-tools
 - **Contact**: hsyhushuyou@163.com
 
 ## Why this plugin

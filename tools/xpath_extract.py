@@ -8,6 +8,16 @@ from lxml import etree
 
 from tools._common import XmlToolError, parse_xml, strip_namespaces
 
+import re
+
+_NCR = re.compile(r"&#(?:x([0-9A-Fa-f]+)|([0-9]+));")
+
+def _unescape_non_ascii(s: str) -> str:
+    def repl(m: re.Match) -> str:
+        cp = int(m.group(1), 16) if m.group(1) else int(m.group(2))
+        return chr(cp) if cp > 127 else m.group(0)
+    return _NCR.sub(repl, s)
+
 
 class XpathExtractTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage]:
@@ -50,11 +60,12 @@ class XpathExtractTool(Tool):
     @staticmethod
     def _to_value(node: Any) -> Any:
         if isinstance(node, etree._Element):
+            raw = etree.tostring(node, encoding="unicode", with_tail=False)
             return {
                 "tag": node.tag,
                 "text": (node.text or "").strip(),
                 "attrib": dict(node.attrib),
-                "xml": etree.tostring(node, encoding="unicode"),
+                "xml": _unescape_non_ascii(raw),
             }
         # smart string（text()/@attr 的返回）、float、bool
         if isinstance(node, (float, bool, int)):

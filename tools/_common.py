@@ -87,14 +87,27 @@ def strip_namespaces(root: etree._Element) -> etree._Element:
     return root
 
 
-def strip_key_namespaces(obj):
-    """递归剥离 xmltodict 输出中 key 上的命名空间前缀（ns:tag -> tag）。"""
+def strip_key_namespaces(obj, attr_prefix: str = "@"):
+    """递归剥离 xmltodict 输出中 key 上的命名空间前缀（ns:tag -> tag）。
+
+    同时丢弃命名空间声明属性（xmlns / xmlns:*）。既然调用方要求剥离命名空间，
+    保留声明就是自相矛盾，而且对 LLM 来说是纯噪音。
+
+    注意 attr_prefix 是可配置的，判断声明属性时必须用实参而不是硬编码 "@"，
+    否则 attr_prefix="_" 时 "_xmlns:soap" 会被剥成 "soap"，在报文里凭空
+    造出一个看起来像业务字段的键。
+    """
     if isinstance(obj, dict):
-        return {
-            (k.split(":", 1)[-1] if ":" in k and not k.startswith("@xmlns") else k):
-                strip_key_namespaces(v)
-            for k, v in obj.items()
-        }
+        result = {}
+        for k, v in obj.items():
+            bare = k[len(attr_prefix):] if k.startswith(attr_prefix) else k
+            if bare == "xmlns" or bare.startswith("xmlns:"):
+                continue  # 丢弃命名空间声明
+            new_key = k.split(":", 1)[-1] if ":" in k else k
+            if k.startswith(attr_prefix) and ":" in k:
+                new_key = attr_prefix + k.split(":", 1)[-1]  # 保住属性前缀
+            result[new_key] = strip_key_namespaces(v, attr_prefix)
+        return result
     if isinstance(obj, list):
-        return [strip_key_namespaces(i) for i in obj]
+        return [strip_key_namespaces(i, attr_prefix) for i in obj]
     return obj
